@@ -1,0 +1,9 @@
+{
+  "name": "blog-cms-auth",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "SITE_ORIGIN": "https://phucphsaigon-dev.github.io",
+    "GITHUB_REPO_PRIVATE": "0"
+  }
+}

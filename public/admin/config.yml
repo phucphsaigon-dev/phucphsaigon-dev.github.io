@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: phucphsaigon-dev/phucphsaigon-dev.github.io
+  branch: main
+  base_url: https://blog-cms-auth.phucph-saigon.workers.dev
+  auth_endpoint: /auth
+  site_domain: phucphsaigon-dev.github.io
+
+local_backend: false
+publish_mode: editorial_workflow
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: posts
+    label: Bài viết
+    label_singular: Bài viết
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    preview_path: "posts/{{slug}}"
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields: ["pubDate", "title", "updatedDate"]
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Mô tả ngắn", name: "description", widget: "text" }
+      - label: "Ngày đăng"
+        name: "pubDate"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+        default: "{{now}}"
+      - label: "Ngày cập nhật"
+        name: "updatedDate"
+        widget: "datetime"
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - { label: "Thẻ", name: "tags", widget: "list", default: [], required: false }
+      - { label: "Bản nháp", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Nội dung", name: "body", widget: "markdown" }

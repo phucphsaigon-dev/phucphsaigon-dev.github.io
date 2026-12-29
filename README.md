@@ -11,6 +11,14 @@ npm run dev
 
 Mở `http://127.0.0.1:4321/`.
 
+## Đăng bài bằng giao diện (Decap CMS)
+
+Trang quản trị: `https://phucphsaigon-dev.github.io/admin/`
+
+- Đăng nhập bằng tài khoản GitHub có quyền ghi vào repo.
+- Cần deploy OAuth proxy một lần: xem [`HUONG_DAN_DANG_BAI.md`](./HUONG_DAN_DANG_BAI.md).
+- Có quy trình Draft → In review → Ready trước khi publish.
+
 ## Viết bài mới
 
 Tạo file Markdown trong `src/content/posts/`, ví dụ `ten-bai-viet.md`:
