@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatDate = (date: Date) => date.toLocaleDateString('vi-VN');
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <p class="meta"><a href="/">← Tất cả bài viết</a></p>
+    <h1>{post.data.title}</h1>
+    <p class="meta">
+      {formatDate(post.data.pubDate)}
+      {post.data.updatedDate && ` · Cập nhật ${formatDate(post.data.updatedDate)}`}
+    </p>
+    {post.data.tags.length > 0 && (
+      <div class="tags">
+        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    )}
+    <Content />
+  </article>
+</BaseLayout>

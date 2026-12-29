@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft || !import.meta.env.PROD))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const formatDate = (date: Date) => date.toLocaleDateString('vi-VN');
+---
+<BaseLayout title="Phúc — Ghi chú kỹ thuật">
+  <h1>Ghi chú kỹ thuật</h1>
+  <p>Bài viết về lập trình, hệ thống và các thứ tôi học được.</p>
+
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+        <p class="meta">{formatDate(post.data.pubDate)}</p>
+        <p>{post.data.description}</p>
+        {post.data.tags.length > 0 && (
+          <div class="tags">
+            {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
